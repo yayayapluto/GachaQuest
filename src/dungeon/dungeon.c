@@ -19,7 +19,7 @@
 #include "battle.h"
 #include "gacha.h"
 
-#define VIEW_HEIGHT 15
+#define VIEW_HEIGHT 24
 #define MSG_LEN 128
 
 static void msgf(char *dst, const char *fmt, ...);
@@ -859,7 +859,7 @@ static void paintMap(char area[][AREA_MAX], const DungeonState *st, const ViewCa
 {
     int sy, sx;
 
-    ui_panel(2, 0, wid, vh + 2, "Denah");
+    ui_panel(2, 0, wid, vh + 2, "Map");
     for (sy = 0; sy < vh; sy++) {
         int wy = cam->y + sy;
         for (sx = 0; sx < vw; sx++) {
@@ -1126,7 +1126,8 @@ static void paintStatus(const DungeonState *st, const Player *p, int steps,
     int seedRow = row + (narrow ? 4 : 3);
     int hpLen, barW, x;
 
-    ui_panel(row, 0, wid, narrow ? STATUS_ROWS_NARROW : STATUS_ROWS, "Petualang");
+    ui_panel(row, 0, wid, narrow ? STATUS_ROWS_NARROW : STATUS_ROWS,
+             p->name[0] ? p->name : "Petualang");
 
     snprintf(hpText, sizeof hpText, "%d/%d", p->hp, p->maxHp);
     hpLen = ui_visible_len(hpText);
